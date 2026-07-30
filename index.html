@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hungarian Psychedelic Community</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Creepster&family=VT323&display=swap');
+
+        :root {
+            --brown-dark: #2C1F14;
+            --brown-darker: #1A120B;
+            --neon-purple: #C026D3;
+            --neon-green: #39FF14;
+            --neon-pink: #FF00FF;
+            --neon-cyan: #00FFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(180deg, #2C1F14 0%, #1A120B 100%);
+            color: #fff;
+            font-family: 'VT323', monospace;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        /* Psychedelic háttér effektek */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(192, 38, 211, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(57, 255, 20, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(0, 255, 255, 0.12) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: subtlePulse 25s infinite alternate;
+        }
+
+        @keyframes subtlePulse {
+            0% { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            max-width: 2560px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            border-bottom: 3px solid rgba(192, 38, 211, 0.4);
+            position: relative;
+        }
+
+        .main-title {
+            font-family: 'Creepster', cursive;
+            font-size: 5.5rem;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-green), var(--neon-pink), var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 
+                0 0 20px var(--neon-purple),
+                0 0 40px var(--neon-green),
+                0 0 60px var(--neon-pink);
+            letter-spacing: 8px;
+            animation: glow 3s infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        @keyframes glow {
+            from { filter: brightness(1) hue-rotate(0deg); }
+            to { filter: brightness(1.3) hue-rotate(30deg); }
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            color: var(--neon-cyan);
+            text-shadow: 0 0 15px var(--neon-cyan);
+            margin-top: 10px;
+        }
+
+        nav {
+            background: rgba(26, 18, 11, 0.95);
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid var(--neon-purple);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 1.6rem;
+            padding: 10px 25px;
+            transition: all 0.3s;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        nav a:hover {
+            color: var(--neon-pink);
+            transform: scale(1.1);
+            text-shadow: 0 0 20px var(--neon-pink);
+        }
+
+        .content {
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 60px;
+            max-width: 2400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: rgba(44, 31, 20, 0.85);
+            border: 2px solid var(--neon-purple);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 0 30px rgba(192, 38, 211, 0.5);
+            transition: all 0.4s;
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 0 50px rgba(57, 255, 20, 0.6);
+        }
+
+        .card h2 {
+            color: var(--neon-cyan);
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 15px currentColor;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--brown-darker);
+            border-top: 3px solid var(--neon-pink);
+            font-size: 1.4rem;
+        }
+
+        .psychedelic-text {
+            animation: colorShift 8s infinite linear;
+        }
+
+        @keyframes colorShift {
+            0% { color: var(--neon-purple); }
+            25% { color: var(--neon-green); }
+            50% { color: var(--neon-pink); }
+            75% { color: var(--neon-cyan); }
+            100% { color: var(--neon-purple); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="main-title">HUNGARIAN<br>PSYCHEDELIC<br>COMMUNITY</h1>
+            <p class="subtitle psychedelic-text">„Tágítsd a tudatod – csatlakozz a közösséghez”</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#about">Rólunk</a></li>
+                <li><a href="#events">Események</a></li>
+                <li><a href="#forum">Fórum</a></li>
+                <li><a href="#gallery">Galéria</a></li>
+                <li><a href="#join">Csatlakozás</a></li>
+            </ul>
+        </nav>
+
+        <div class="content">
+            <div class="card">
+                <h2>Rólunk</h2>
+                <p style="font-size: 1.5rem; line-height: 1.6;">
+                    Magyarország legnagyobb pszichedelikus közössége.<br><br>
+                    Célunk a tudatosság növelése, biztonságos tér teremtése és élmények megosztása. 
+                    Legális és illegális szerekkel kapcsolatos tudás, trip riportok, meditáció, művészet és zene.
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Közelgő Események</h2>
+                <p style="font-size: 1.6rem; color: var(--neon-green);">
+                    • Augusztus 15. – Pszi Körtűz (Budapest környéke)<br>
+                    • Szeptember 5-7. – Microdosing Workshop<br>
+                    • Október – Psychedelic Art Night
+                </p>
+            </div>
+
+            <div class="card">
+                <h2>Csatlakozz hozzánk!</h2>
+                <p style="font-size: 1.5rem;">
+                    Discord: <span style="color:var(--neon-cyan)">discord.gg/pszichedelia</span><br><br>
+                    Telegram: @MagyarPsyCommunity<br><br>
+                    Instagram: @hu.psycommunity
+                </p>
+                <button onclick="alert('Köszönjük! Hamarosan felveszünk a közösségbe ✨')" 
+                        style="margin-top: 30px; padding: 15px 40px; background: transparent; border: 3px solid #39FF14; color: #39FF14; font-size: 1.6rem; cursor: pointer; font-family: inherit;">
+                    CSATLAKOZOM
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Hungarian Psychedelic Community • Tágítsd a tudatot felelősen</p>
+            <p style="margin-top: 15px; font-size: 1.2rem; opacity: 0.8;">
+                „A valóság rugalmasabb, mint gondolnád.”
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Kis easter egg – billentyű lenyomásra random neon színváltás
+        document.addEventListener('keydown', () => {
+            const colors = ['#C026D3', '#39FF14', '#FF00FF', '#00FFFF'];
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.borderColor = colors[Math.floor(Math.random()*colors.length)];
+            });
+        });
+    </script>
+</body>
+</html>
