@@ -66,21 +66,28 @@
             border-bottom: 3px solid rgba(192, 38, 211, 0.4);
             position: relative;
         }
+        
+.main-title {
+    font-family: 'Press Start 2P', cursive;   /* vagy 'VT323' */
+    font-size: 2.8rem;                        /* mobilra barátibb */
+    background: linear-gradient(90deg, #C026D3, #39FF14, #FF00FF, #00FFFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 
+        0 0 15px #C026D3,
+        0 0 30px #39FF14;
+    letter-spacing: 4px;
+    line-height: 1.4;
+    animation: glow 3s infinite alternate;
+    margin-bottom: 20px;
+}
 
-        .main-title {
-            font-family: 'Creepster', cursive;
-            font-size: 5.5rem;
-            background: linear-gradient(90deg, var(--neon-purple), var(--neon-green), var(--neon-pink), var(--neon-cyan));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 
-                0 0 20px var(--neon-purple),
-                0 0 40px var(--neon-green),
-                0 0 60px var(--neon-pink);
-            letter-spacing: 8px;
-            animation: glow 3s infinite alternate;
-            margin-bottom: 20px;
-        }
+/* Nagyobb képernyőn nagyobb betű */
+@media (min-width: 768px) {
+    .main-title {
+        font-size: 4.2rem;
+        letter-spacing: 6px;
+    }
 
         @keyframes glow {
             from { filter: brightness(1) hue-rotate(0deg); }
