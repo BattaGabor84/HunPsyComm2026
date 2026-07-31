@@ -4,16 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hungarian Psychedelic Community</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Creepster&family=VT323&display=swap');
-
         :root {
-            --brown-dark: #2C1F14;
-            --brown-darker: #1A120B;
-            --neon-purple: #C026D3;
-            --neon-green: #39FF14;
-            --neon-pink: #FF00FF;
-            --neon-cyan: #00FFFF;
+            --bg-dark: #0d0a07;
+            --bg-card: #1a140e;
+            --neon-purple: #c026d3;
+            --neon-green: #39ff14;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --text: #e0ffe0;
         }
 
         * {
@@ -23,231 +25,322 @@
         }
 
         body {
-            background: linear-gradient(180deg, #2C1F14 0%, #1A120B 100%);
-            color: #fff;
+            background: linear-gradient(180deg, #1a120b 0%, #0d0a07 100%);
+            color: var(--text);
             font-family: 'VT323', monospace;
             min-height: 100vh;
+            line-height: 1.5;
             overflow-x: hidden;
-            background-attachment: fixed;
         }
 
-        /* Psychedelic háttér effektek */
+        /* Háttér glow */
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                radial-gradient(circle at 20% 30%, rgba(192, 38, 211, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 70%, rgba(57, 255, 20, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 40% 80%, rgba(0, 255, 255, 0.12) 0%, transparent 50%);
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(192, 38, 211, 0.18) 0%, transparent 45%),
+                radial-gradient(circle at 85% 70%, rgba(57, 255, 20, 0.12) 0%, transparent 45%),
+                radial-gradient(circle at 50% 90%, rgba(0, 255, 255, 0.1) 0%, transparent 40%);
             pointer-events: none;
             z-index: 0;
-            animation: subtlePulse 25s infinite alternate;
-        }
-
-        @keyframes subtlePulse {
-            0% { opacity: 0.6; }
-            100% { opacity: 1; }
         }
 
         .container {
-            max-width: 2560px;
-            margin: 0 auto;
             position: relative;
             z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
         }
 
+        /* ===== HEADER ===== */
         header {
             text-align: center;
-            padding: 80px 20px 60px;
-            border-bottom: 3px solid rgba(192, 38, 211, 0.4);
-            position: relative;
+            padding: 60px 10px 40px;
         }
-        
-.main-title {
-    font-family: 'Press Start 2P', cursive;   /* vagy 'VT323' */
-    font-size: 2.8rem;                        /* mobilra barátibb */
-    background: linear-gradient(90deg, #C026D3, #39FF14, #FF00FF, #00FFFF);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 
-        0 0 15px #C026D3,
-        0 0 30px #39FF14;
-    letter-spacing: 4px;
-    line-height: 1.4;
-    animation: glow 3s infinite alternate;
-    margin-bottom: 20px;
-}
 
-/* Nagyobb képernyőn nagyobb betű */
-@media (min-width: 768px) {
-    .main-title {
-        font-size: 4.2rem;
-        letter-spacing: 6px;
-    }
-
-        @keyframes glow {
-            from { filter: brightness(1) hue-rotate(0deg); }
-            to { filter: brightness(1.3) hue-rotate(30deg); }
+        .main-title {
+            font-family: 'Press Start 2P', system-ui;
+            font-size: clamp(1.4rem, 5vw, 2.8rem);
+            line-height: 1.4;
+            background: linear-gradient(90deg, var(--neon-purple), var(--neon-pink), var(--neon-cyan), var(--neon-green));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(192, 38, 211, 0.6);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
         }
 
         .subtitle {
-            font-size: 2rem;
+            font-size: clamp(1.3rem, 3.5vw, 1.8rem);
             color: var(--neon-cyan);
-            text-shadow: 0 0 15px var(--neon-cyan);
-            margin-top: 10px;
+            text-shadow: 0 0 12px var(--neon-cyan);
         }
 
+        /* ===== NAV ===== */
         nav {
-            background: rgba(26, 18, 11, 0.95);
-            padding: 20px;
             position: sticky;
             top: 0;
             z-index: 100;
+            background: rgba(13, 10, 7, 0.92);
+            backdrop-filter: blur(10px);
             border-bottom: 2px solid var(--neon-purple);
+            padding: 12px 0;
         }
 
-        nav ul {
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
             display: flex;
-            justify-content: center;
-            gap: 60px;
-            list-style: none;
-            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
         }
 
-        nav a {
+        .nav-logo {
+            font-family: 'Press Start 2P', system-ui;
+            font-size: 0.7rem;
             color: var(--neon-green);
             text-decoration: none;
-            font-size: 1.6rem;
-            padding: 10px 25px;
-            transition: all 0.3s;
-            text-shadow: 0 0 10px var(--neon-green);
         }
 
-        nav a:hover {
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 1.35rem;
+            transition: color 0.25s, text-shadow 0.25s;
+        }
+
+        .nav-links a:hover {
             color: var(--neon-pink);
-            transform: scale(1.1);
-            text-shadow: 0 0 20px var(--neon-pink);
+            text-shadow: 0 0 12px var(--neon-pink);
         }
 
-        .content {
-            padding: 80px 40px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-            gap: 60px;
-            max-width: 2400px;
-            margin: 0 auto;
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 6px;
         }
 
-        .card {
-            background: rgba(44, 31, 20, 0.85);
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 3px;
+            background: var(--neon-green);
+            transition: 0.3s;
+        }
+
+        /* ===== CONTENT ===== */
+        main {
+            padding: 50px 0 80px;
+        }
+
+        .section {
+            background: rgba(26, 20, 14, 0.85);
             border: 2px solid var(--neon-purple);
-            border-radius: 15px;
-            padding: 40px;
-            box-shadow: 0 0 30px rgba(192, 38, 211, 0.5);
-            transition: all 0.4s;
+            border-radius: 12px;
+            padding: 32px 28px;
+            margin-bottom: 32px;
+            box-shadow: 0 0 25px rgba(192, 38, 211, 0.25);
+            transition: transform 0.3s, box-shadow 0.3s;
         }
 
-        .card:hover {
-            transform: translateY(-15px) scale(1.03);
-            box-shadow: 0 0 50px rgba(57, 255, 20, 0.6);
+        .section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 35px rgba(57, 255, 20, 0.3);
         }
 
-        .card h2 {
+        .section h2 {
+            font-family: 'Press Start 2P', system-ui;
+            font-size: clamp(1rem, 3vw, 1.3rem);
             color: var(--neon-cyan);
-            font-size: 2.2rem;
-            margin-bottom: 25px;
-            text-shadow: 0 0 15px currentColor;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--neon-cyan);
         }
 
+        .section p, .section li {
+            font-size: 1.45rem;
+            margin-bottom: 12px;
+        }
+
+        .section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .section ul li::before {
+            content: "▸ ";
+            color: var(--neon-green);
+        }
+
+        .links a {
+            color: var(--neon-cyan);
+            text-decoration: none;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+            text-shadow: 0 0 8px var(--neon-cyan);
+        }
+
+        .join-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 36px;
+            background: transparent;
+            border: 3px solid var(--neon-green);
+            color: var(--neon-green);
+            font-family: 'VT323', monospace;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.25s;
+            text-decoration: none;
+        }
+
+        .join-btn:hover {
+            background: var(--neon-green);
+            color: #0d0a07;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        /* ===== FOOTER ===== */
         footer {
             text-align: center;
-            padding: 60px 20px;
-            background: var(--brown-darker);
-            border-top: 3px solid var(--neon-pink);
-            font-size: 1.4rem;
+            padding: 40px 16px;
+            border-top: 2px solid var(--neon-pink);
+            font-size: 1.25rem;
+            color: #a0c0a0;
         }
 
-        .psychedelic-text {
-            animation: colorShift 8s infinite linear;
+        footer p + p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.8;
         }
 
-        @keyframes colorShift {
-            0% { color: var(--neon-purple); }
-            25% { color: var(--neon-green); }
-            50% { color: var(--neon-pink); }
-            75% { color: var(--neon-cyan); }
-            100% { color: var(--neon-purple); }
+        /* ===== MOBILE ===== */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 52px;
+                right: -100%;
+                width: 70%;
+                max-width: 280px;
+                height: calc(100vh - 52px);
+                background: rgba(13, 10, 7, 0.97);
+                flex-direction: column;
+                padding: 40px 28px;
+                gap: 24px;
+                border-left: 2px solid var(--neon-purple);
+                transition: right 0.35s ease;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .nav-links a {
+                font-size: 1.6rem;
+            }
+
+            header {
+                padding: 40px 10px 30px;
+            }
+
+            .section {
+                padding: 24px 18px;
+            }
         }
     </style>
 </head>
 <body>
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-logo">HunPs</a>
+            <button class="hamburger" id="hamburger" aria-label="Menü">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">Rólunk</a></li>
+                <li><a href="#events">Események</a></li>
+                <li><a href="#join">Csatlakozás</a></li>
+            </ul>
+        </div>
+    </nav>
+
     <div class="container">
         <header>
             <h1 class="main-title">HUNGARIAN<br>PSYCHEDELIC<br>COMMUNITY</h1>
-            <p class="subtitle psychedelic-text">„Tágítsd a tudatod – csatlakozz a közösséghez”</p>
+            <p class="subtitle">„Tágítsd a tudatod – csatlakozz a közösséghez”</p>
         </header>
 
-        <nav>
-            <ul>
-                <li><a href="#about">Rólunk</a></li>
-                <li><a href="#events">Események</a></li>
-                <li><a href="#forum">Fórum</a></li>
-                <li><a href="#gallery">Galéria</a></li>
-                <li><a href="#join">Csatlakozás</a></li>
-            </ul>
-        </nav>
-
-        <div class="content">
-            <div class="card">
+        <main>
+            <section class="section" id="about">
                 <h2>Rólunk</h2>
-                <p style="font-size: 1.5rem; line-height: 1.6;">
-                    Magyarország legnagyobb pszichedelikus közössége.<br><br>
-                    Célunk a tudatosság növelése, biztonságos tér teremtése és élmények megosztása. 
+                <p>Magyarország legnagyobb pszichedelikus közössége.</p>
+                <p>
+                    Célunk a tudatosság növelése, biztonságos tér teremtése és élmények megosztása.
                     Legális és illegális szerekkel kapcsolatos tudás, trip riportok, meditáció, művészet és zene.
                 </p>
-            </div>
+            </section>
 
-            <div class="card">
+            <section class="section" id="events">
                 <h2>Közelgő Események</h2>
-                <p style="font-size: 1.6rem; color: var(--neon-green);">
-                    • Augusztus 15. – Pszi Körtűz (Budapest környéke)<br>
-                    • Szeptember 5-7. – Microdosing Workshop<br>
-                    • Október – Psychedelic Art Night
-                </p>
-            </div>
+                <ul>
+                    <li>Augusztus 15. – Pszi Körtűz (Budapest környéke)</li>
+                    <li>Szeptember 5-7. – Microdosing Workshop</li>
+                    <li>Október – Psychedelic Art Night</li>
+                </ul>
+            </section>
 
-            <div class="card">
+            <section class="section" id="join">
                 <h2>Csatlakozz hozzánk!</h2>
-                <p style="font-size: 1.5rem;">
-                    Discord: <span style="color:var(--neon-cyan)">discord.gg/pszichedelia</span><br><br>
-                    Telegram: @MagyarPsyCommunity<br><br>
-                    Instagram: @hu.psycommunity
-                </p>
-                <button onclick="alert('Köszönjük! Hamarosan felveszünk a közösségbe ✨')" 
-                        style="margin-top: 30px; padding: 15px 40px; background: transparent; border: 3px solid #39FF14; color: #39FF14; font-size: 1.6rem; cursor: pointer; font-family: inherit;">
-                    CSATLAKOZOM
-                </button>
-            </div>
-        </div>
-
-        <footer>
-            <p>© 2026 Hungarian Psychedelic Community • Tágítsd a tudatot felelősen</p>
-            <p style="margin-top: 15px; font-size: 1.2rem; opacity: 0.8;">
-                „A valóság rugalmasabb, mint gondolnád.”
-            </p>
-        </footer>
+                <div class="links">
+                    <p>Discord: <a href="https://discord.gg/pszichedelia" target="_blank" rel="noopener">discord.gg/pszichedelia</a></p>
+                    <p>Telegram: <a href="https://t.me/MagyarPsyCommunity" target="_blank" rel="noopener">@MagyarPsyCommunity</a></p>
+                    <p>Instagram: <a href="https://instagram.com/hu.psycommunity" target="_blank" rel="noopener">@hu.psycommunity</a></p>
+                </div>
+                <a href="https://discord.gg/pszichedelia" class="join-btn" target="_blank" rel="noopener">CSATLAKOZOM</a>
+            </section>
+        </main>
     </div>
 
+    <footer>
+        <p>© 2026 Hungarian Psychedelic Community • Tágítsd a tudatot felelősen</p>
+        <p>„A valóság rugalmasabb, mint gondolnád.”</p>
+    </footer>
+
     <script>
-        // Kis easter egg – billentyű lenyomásra random neon színváltás
-        document.addEventListener('keydown', () => {
-            const colors = ['#C026D3', '#39FF14', '#FF00FF', '#00FFFF'];
-            document.querySelectorAll('.card').forEach(card => {
-                card.style.borderColor = colors[Math.floor(Math.random()*colors.length)];
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // Menü bezárása kattintásra
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
             });
         });
     </script>
